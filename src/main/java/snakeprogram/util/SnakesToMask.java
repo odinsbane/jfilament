@@ -287,8 +287,8 @@ public class SnakesToMask {
         int[] ys = new int[snakePoints.size()];
         for(int i = 0; i<snakePoints.size(); i++){
             double[] pt = snakePoints.get(i);
-            xs[i] = (int)(pt[0]);
-            ys[i] = (int)(pt[1]);
+            xs[i] = (int)(pt[0] + 0.5);
+            ys[i] = (int)(pt[1] + 0.5);
 
         }
         Polygon p = new Polygon(xs, ys, xs.length);
@@ -302,52 +302,9 @@ public class SnakesToMask {
      * @param color
      */
     static public void snakeToMask(ImageProcessor proc, List<double[]> snakePoints, int color){
-        /*
-        double xMax = 0;
-        double yMax = 0;
-        double xMin = proc.getWidth()-1;
-        double yMin = proc.getHeight()-1;
 
-        Path2D path = new Path2D.Double();
-        double[] pt = snakePoints.get(0);
-        path.moveTo(pt[0], pt[1]);
-        for(int i = 1; i<snakePoints.size(); i++){
-            pt = snakePoints.get(i);
-            path.lineTo(pt[0], pt[1]);
-        }
-        path.closePath();
 
-        for(int i = 0; i<snakePoints.size(); i++){
-            pt = snakePoints.get(i);
-            xMax = pt[0]>xMax? pt[0] : xMax;
-            xMin = pt[0]<xMin? pt[0] : xMin;
-            yMax = pt[1]>yMax ? pt[1] : yMax;
-            yMin = pt[1]<yMin ? pt[1] : yMin;
-        }
-        for(int i = (int)xMin; i<xMax; i++){
-            for(int j = (int)yMin; j<yMax; j++){
-                if(path.contains(i, j)){
-                    proc.set(i, j, color);
-                };
-            }
-        }
-        */
         fillSnake(proc, snakePoints, color);
-        if(snakePoints.size() == 0){
-            return;
-        }
-        double[] pt = snakePoints.get(0);
-        proc.setColor(0);
-        int x = (int)pt[0];
-        int y = (int)pt[1];
-        proc.moveTo(x, y);
-        for(int i = 0; i<snakePoints.size(); i++){
-            pt = snakePoints.get(i);
-            x = (int)pt[0];
-            y = (int)pt[1];
-
-            proc.lineTo(x, y);
-        }
 
     }
 

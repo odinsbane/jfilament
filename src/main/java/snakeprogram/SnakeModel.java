@@ -42,6 +42,8 @@ package snakeprogram;
  *
    **/
 
+import crick.salbreuxlab.segmentation2d.LabelledSnake;
+import crick.salbreuxlab.segmentation2d.Snake_Segmented;
 import ij.ImagePlus;
 import ij.gui.GenericDialog;
 import ij.plugin.filter.GaussianBlur;
@@ -410,6 +412,15 @@ public class SnakeModel{
         disableUI();
         HashMap<String,Double> values = snake_panel.getConstants();
         SnakeIO.writeSnakeElongationData(getFrame(),values,SnakeStore,images.getStackSize());
+        enableUI();
+    }
+
+    public void snakeLabels(){
+        disableUI();
+        List<Snake> snakes = Snake_Segmented.boundariesToSnake(images.getOriginalImage(), getCurrentFrame());
+        for(Snake s: snakes){
+            addNewSnake(s);
+        }
         enableUI();
     }
 

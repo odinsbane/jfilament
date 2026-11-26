@@ -41,4 +41,7 @@ public class LabelledSnake{
         id = i;
         snake = s;
     }
+    public Snake getSnake(){
+        return snake;
+    }
 }

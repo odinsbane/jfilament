@@ -181,6 +181,8 @@ public class SnakeListener implements ActionListener{
             case fission:
                 snake_model.startFissioningContour();
                 break;
+            case fromLabels:
+                snake_model.snakeLabels();
 
         }
     }

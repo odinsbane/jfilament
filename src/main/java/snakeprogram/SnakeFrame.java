@@ -41,6 +41,8 @@ import javax.swing.*;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
 import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.beans.PropertyChangeListener;
 import java.util.ArrayList;
 import java.util.Enumeration;
 import java.util.HashMap;
@@ -56,9 +58,6 @@ import java.util.HashMap;
  *
  */
 public class SnakeFrame{
-    /** BUTTONS */
-    //JButton PreviousImage, NextImage, AddSnake, DeleteSnake, DeformSnake, ClearScreen, 
-    //      ZoomIn, ZoomOut, StretchFix, DeleteEndFix, DeleteMiddleFix, GetForeGround, GetBackground;
 
     final ArrayList<AbstractButton> ALLBUTTONS;
     final ArrayList<JTextField> ALLTEXTFIELDS;
@@ -298,6 +297,11 @@ public class SnakeFrame{
         divide_snake.setAccelerator(KeyStroke.getKeyStroke('f'));
         snakes.add(divide_snake);
 
+        JMenuItem snake_labels = new JMenuItem("Snake Labelled Image");
+        snake_labels.setActionCommand(SnakeActions.fromLabels.name());
+        snake_labels.addActionListener(snake_listener);
+        snakes.add(snake_labels);
+
         bar.add(snakes);
         MENUS.add(snakes);
         
@@ -412,7 +416,19 @@ public class SnakeFrame{
         bp.add(createActionButton("Next Image", SnakeActions.nextImage.name()));
         bp.add(createActionButton("New Snake", SnakeActions.addSnake.name()));
         bp.add(createActionButton("Delete Snake", SnakeActions.deleteSnake.name()));
-        bp.add(createActionButton("Deform Snake", SnakeActions.deformSnake.name(), "+CTRL to deform all snakes"));
+        JButton db = createActionButton("Deform Snake", SnakeActions.deformSnake.name(), "+CTRL to deform all snakes");
+        bp.add(db);
+        //db.setMnemonic(KeyStroke.getKeyStroke('d').getKeyCode());
+        db.getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW).put(KeyStroke.getKeyStroke('d'),SnakeActions.deformSnake.name() );
+        db.getActionMap().put(SnakeActions.deformSnake.name(), new AbstractAction() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+
+                ActionEvent evt = new ActionEvent(e.getSource(),e.getID(), SnakeActions.deformSnake.name() );
+
+                snake_listener.actionPerformed(evt);
+            }
+        });
         bp.add(createActionButton("Track Snake", SnakeActions.trackSnake.name()));
         bp.add(createActionButton("Deform Fix", SnakeActions.deformFix.name()));
         bp.add(createActionButton("Delete End Fix", SnakeActions.deleteEnd.name()));

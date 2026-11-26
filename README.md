@@ -1,5 +1,3 @@
-[![](https://travis-ci.org/odinsbane/jfilament.svg?branch=master)](https://travis-ci.org/odinsbane/jfilament)
-
 # jfilament
 JFilament is an ImageJ plugin for segmentation and tracking of 2D filaments in fluorescenece microscopy images. The main algorithm used in Jfilament is "Stretching Open Active Contours".
 
@@ -8,6 +6,8 @@ This site has the source code of the project. For a compiled version and for use
 This work is supported by NIH and by the Biosystems Dynamics Summer Institute at Lehigh University.
 
 # release
+Version 1.3.0
+ - Create snakes from labels
 Version 1.2.0
  - Removed JFilament3D
  - Added plugin for labelling image

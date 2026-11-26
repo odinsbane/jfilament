@@ -77,5 +77,5 @@ public enum SnakeActions {
     repositionEnd,
     moveAndRotate,
     fission,
-    sculpt, setBalloonForce;
+    sculpt, setBalloonForce, fromLabels;
 }

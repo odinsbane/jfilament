@@ -40,6 +40,7 @@ import snakeprogram.Snake;
 import snakeprogram.SnakeModel;
 
 import java.util.*;
+import java.util.stream.Collectors;
 
 public class Snake_Segmented {
     ImagePlus plus;
@@ -239,6 +240,12 @@ public class Snake_Segmented {
 
         }
         return best;
+
+    }
+
+    public static List<Snake> boundariesToSnake(ImagePlus plus, int frame ){
+        Snake_Segmented ss = new Snake_Segmented(plus);
+        return ss.initializeSnakes(plus.getStack().getProcessor(frame), frame).stream().map(LabelledSnake::getSnake).collect(Collectors.toList());
 
     }
 
